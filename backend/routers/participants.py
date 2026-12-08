@@ -2,10 +2,9 @@ from fastapi import APIRouter, HTTPException, Query
 from backend.services import roster_store, historical, standings_store
 from backend.services.nba_client import fetch_and_store_live_standings
 from backend.models import ParticipantStats, AggregateRecord, TeamStats, StandingsResponse
+from backend.config import CURRENT_SEASON
 
 router = APIRouter()
-
-CURRENT_SEASON = "2025-26"
 
 
 def _build_participants(
@@ -74,12 +73,12 @@ def get_participants(
 
 @router.post("/api/standings/refresh", response_model=StandingsResponse)
 def refresh_standings():
-    """Hit the NBA API, write results to Supabase, return fresh standings."""
+    """Hit the NBA API, write results to the local cache, return fresh standings."""
     rosters = roster_store.load()
     if not rosters:
         return StandingsResponse(participants=[], fetched_at=None)
     try:
-        all_teams = fetch_and_store_live_standings()  # hits NBA API + saves to Supabase
+        all_teams = fetch_and_store_live_standings()  # hits NBA API + saves to local cache
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc))
     participants = _build_participants(rosters, all_teams)

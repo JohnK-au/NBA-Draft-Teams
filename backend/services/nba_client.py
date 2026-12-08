@@ -3,19 +3,17 @@ Fetches NBA standings directly from the unofficial NBA stats API.
 
 Uses curl_cffi to impersonate a browser TLS fingerprint, which is required
 because stats.nba.com blocks Python's default TLS client hello.
-Results are cached for 5 minutes to avoid hammering the API.
+Results are cached in backend/data/standings_cache.json (see standings_store).
 """
 
 import logging
 from curl_cffi import requests as cffi_requests
-from backend.cache import standings_cache
+from backend.config import CURRENT_SEASON
 from backend.models import TeamStats
 from backend.services import standings_store
 
 
 logger = logging.getLogger(__name__)
-
-CACHE_KEY = "live_standings"
 
 NBA_STANDINGS_URL = "https://stats.nba.com/stats/leaguestandingsv3"
 
@@ -30,7 +28,7 @@ HEADERS = {
 
 PARAMS = {
     "LeagueID": "00",
-    "Season": "2025-26",
+    "Season": CURRENT_SEASON,
     "SeasonType": "Regular Season",
 }
 

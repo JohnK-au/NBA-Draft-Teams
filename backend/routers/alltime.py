@@ -7,8 +7,8 @@ Returns each participant's combined W-L record across every season from
 2021-22 to the present, sorted by total win percentage (best first).
 
 Data sources:
-  - Completed seasons (2021-22 through 2024-25): season_records table in Supabase
-  - Current season (2025-26): calculated live from standings_cache + rosters,
+  - Completed seasons: backend/data/season_records.json
+  - Current season: calculated live from the standings cache + rosters,
     same as the main /api/participants endpoint does
 
 WHY combine them here rather than on the frontend?
@@ -18,22 +18,17 @@ WHY combine them here rather than on the frontend?
 
 from fastapi import APIRouter, HTTPException
 from backend.models import AggregateRecord, AllTimeEntry
-from backend.services.supabase_client import db
-from backend.services import roster_store
-from backend.services.standings_store import get_cached_standings
+from backend.config import CURRENT_SEASON
+from backend.services import roster_store, season_records
+from backend.services.nba_client import get_live_standings
 
 router = APIRouter()
 
-CURRENT_SEASON = "2025-26"
-
 @router.get("/api/alltime")
 def get_alltime():
-    result = db.table("season_records").select("*").execute()
-    records: dict[str, dict[str, tuple[int, int]]] = {}
-    for row in result.data:
-        records.setdefault(row['participant_name'], {})[row['season']] = (row['wins'], row['losses'])
+    records = season_records.load()
 
-    all_teams, _ = get_cached_standings()
+    all_teams = get_live_standings()  # cached file, or NBA API if empty
     rosters = roster_store.load()
     team_map = {t.team_id: t for t in all_teams}
     

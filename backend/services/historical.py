@@ -8,16 +8,11 @@ Each file is named YYYY-YY.json and contains:
   "teams": [ <TeamStats objects> ]
 }
 
-NOTE: The historical JSON files (per-team stats per past season) are NOT being
-migrated to Supabase. We don't actually have that team-level breakdown for
-past seasons — only aggregate W-L per participant per season.
-
-The season_records Supabase table stores those aggregates and powers the new
-all-time leaderboard page (see backend/routers/alltime.py).
-
-This module (and the historical/*.json files) can remain as-is or be deleted
-if you decide the per-season team view on the Dashboard isn't worth supporting
-for historical seasons. That's a product decision to make later.
+NOTE: No historical/*.json files exist yet — we don't have team-level stats for
+past seasons, only aggregate W-L per participant per season, which lives in
+backend/data/season_records.json and powers the all-time leaderboard
+(see backend/routers/alltime.py). This module is kept for the Dashboard's
+per-season team view in case snapshots are added later.
 """
 
 import json
