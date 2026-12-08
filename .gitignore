@@ -27,3 +27,6 @@ Thumbs.db
 
 # Personal guides
 nba-platform-guide.md
+
+# Local standings cache (regenerated from the NBA API)
+backend/data/standings_cache.json

@@ -3,7 +3,7 @@ import { useParticipants } from "../hooks/useParticipants";
 import { ParticipantCard } from "../components/ParticipantCard";
 import { SeasonSelector } from "../components/SeasonSelector";
 
-const CURRENT_SEASON = "2025-26";
+const CURRENT_SEASON = "2026-27";
 
 export function Dashboard() {
   const [season, setSeason] = useState(CURRENT_SEASON);

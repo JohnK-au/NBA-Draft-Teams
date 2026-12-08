@@ -4,8 +4,9 @@
 nba_team_draft/
 ├── backend/           # FastAPI app + NBA data fetching
 │   ├── data/
-│   │   ├── rosters.json          # Who drafted which teams
-│   │   └── historical/           # End-of-season snapshots (committed to repo)
+│   │   ├── rosters.json          # Who drafted which teams (current season)
+│   │   ├── season_records.json   # Completed-season W-L per participant (all-time page)
+│   │   └── standings_cache.json  # Latest live standings (gitignored)
 │   └── ...
 ├── frontend/          # React + Vite (TypeScript) app
 └── scripts/           # Utility scripts (season snapshot generator)
@@ -14,17 +15,19 @@ nba_team_draft/
 ## Local Development
 
 ### Prerequisites
-- Python 3.11+
+- Python 3.10+ (e.g. `brew install uv`)
 - Node.js 18+
 
 ### Backend
 
+From the repo root:
+
 ```bash
-cd backend
-pip install -r requirements.txt
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r backend/requirements.txt
 
 # Start the API server (reload on file changes)
-ADMIN_API_KEY=dev uvicorn main:app --reload --port 8000
+ADMIN_API_KEY=dev .venv/bin/uvicorn backend.main:app --reload --port 8000
 ```
 
 API will be available at `http://localhost:8000`.
@@ -66,7 +69,13 @@ cd backend
 python -c "from nba_api.stats.static import teams; import json; print(json.dumps(teams.get_teams(), indent=2))"
 ```
 
-> **Note:** On Render free tier, filesystem writes are lost on redeploy. The recommended workflow is to edit `backend/data/rosters.json` directly and commit it to git — Render will redeploy automatically.
+> **Note:** The recommended workflow is to edit `backend/data/rosters.json` directly and commit it.
+
+## Starting a New Season
+
+1. **Before** changing rosters, add last season's combined W-L per participant to `backend/data/season_records.json`.
+2. Replace `backend/data/rosters.json` with the new picks.
+3. Bump `CURRENT_SEASON` in `backend/config.py` and `frontend/src/pages/Dashboard.tsx`.
 
 ---
 
@@ -91,19 +100,6 @@ The season will automatically appear in the season selector dropdown.
 
 ---
 
-## Deployment (Render.com Free Tier)
-
-1. Push this repo to GitHub (public or private).
-2. Go to [render.com](https://render.com) → **New Web Service** → connect your GitHub repo.
-3. Render will auto-detect `render.yaml`.
-4. In the Render dashboard → **Environment** tab, add:
-   - `ADMIN_API_KEY` = a secret string of your choice (never commit this)
-5. Click **Deploy**. After a few minutes you'll have a public URL to share with friends.
-
-**Cold start note:** Render free-tier services spin down after 15 minutes of inactivity. The first request after a period of inactivity takes ~30 seconds to respond. This is normal — the app shows a loading state while it wakes up.
-
----
-
 ## Tech Stack
 
 | Layer | Tool | License |
@@ -111,4 +107,3 @@ The season will automatically appear in the season selector dropdown.
 | Backend framework | [FastAPI](https://fastapi.tiangolo.com/) | MIT |
 | NBA data | [nba_api](https://github.com/swar/nba_api) | MIT |
 | Frontend | [React](https://react.dev/) + [Vite](https://vitejs.dev/) | MIT |
-| Hosting | [Render.com](https://render.com) free tier | — |

@@ -1,0 +1,42 @@
+{
+  "2021-22": {
+    "John":   {"wins": 200, "losses": 210},
+    "Nate":   {"wins": 198, "losses": 212},
+    "Will":   {"wins": 235, "losses": 175},
+    "Jason":  {"wins": 192, "losses": 218},
+    "Griffin":{"wins": 181, "losses": 229},
+    "Alex":   {"wins": 224, "losses": 186}
+  },
+  "2022-23": {
+    "John":   {"wins": 193, "losses": 217},
+    "Nate":   {"wins": 204, "losses": 206},
+    "Will":   {"wins": 227, "losses": 183},
+    "Jason":  {"wins": 199, "losses": 211},
+    "Griffin":{"wins": 188, "losses": 222},
+    "Alex":   {"wins": 219, "losses": 191}
+  },
+  "2023-24": {
+    "John":   {"wins": 232, "losses": 178},
+    "Nate":   {"wins": 193, "losses": 217},
+    "Will":   {"wins": 192, "losses": 218},
+    "Jason":  {"wins": 217, "losses": 193},
+    "Griffin":{"wins": 213, "losses": 197},
+    "Alex":   {"wins": 183, "losses": 227}
+  },
+  "2024-25": {
+    "John":   {"wins": 207, "losses": 203},
+    "Nate":   {"wins": 214, "losses": 196},
+    "Will":   {"wins": 228, "losses": 182},
+    "Jason":  {"wins": 181, "losses": 229},
+    "Griffin":{"wins": 194, "losses": 216},
+    "Alex":   {"wins": 206, "losses": 204}
+  },
+  "2025-26": {
+    "John":   {"wins": 191, "losses": 219},
+    "Nate":   {"wins": 230, "losses": 180},
+    "Will":   {"wins": 185, "losses": 225},
+    "Jason":  {"wins": 218, "losses": 192},
+    "Griffin":{"wins": 207, "losses": 203},
+    "Alex":   {"wins": 199, "losses": 211}
+  }
+}
